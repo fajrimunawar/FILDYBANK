@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FILDYBANK — Dashboard</title>
+  <link rel="icon" type="image/png" href="Lambang Orbit Biru Bergradasi.png" />
+  <link rel="shortcut icon" type="image/png" href="Lambang Orbit Biru Bergradasi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-sidebar: #fafafa;
+      --ink: #09090b;
+      --ink-muted: #71717a;
+      --line: #e4e4e7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --sidebar-width: 290px;
+      --header-height: 84px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 0;
+      flex-shrink: 0;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid transparent;
+      overflow: hidden;
+      transition: width 0.32s var(--ease), border-color 0.32s var(--ease);
+    }
+
+    .app-shell.sidebar-open .sidebar {
+      width: var(--sidebar-width);
+      border-right-color: var(--line);
+    }
+
+    .sidebar-inner {
+      width: var(--sidebar-width);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 24px;
+      overflow-y: auto;
+    }
+
+    .sidebar-icon-wrap {
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-icon-img {
+      width: 156px;
+      height: 156px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-group {
+      margin-top: 24px;
+    }
+
+    .nav-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-left: 12px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--ink);
+      background-color: #f4f4f5;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(9, 9, 11, 0.12);
+    }
+
+    .nav-divider {
+      height: 1px;
+      background-color: var(--line);
+      margin: 8px 12px;
+    }
+
+    .nav-item.nav-exit {
+      color: var(--danger);
+    }
+
+    .nav-item.nav-exit:hover {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+
+    .submenu-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s var(--ease), margin-top 0.25s ease;
+      margin-left: 14px;
+      padding-left: 10px;
+      border-left: 1.5px solid var(--line);
+    }
+
+    .submenu-wrap.open {
+      max-height: 240px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    .submenu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .submenu-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .submenu-item:hover {
+      color: var(--ink);
+      background-color: #f4f4f5;
+    }
+
+    .submenu-item.active {
+      color: var(--ink);
+      font-weight: 700;
+      background-color: #ececee;
+    }
+
+    .sidebar-footer {
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+    }
+
+    .topbar {
+      height: var(--header-height);
+      padding: 0 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.8px;
+      background-color: var(--ink);
+      border-radius: 2px;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--ink);
+      background-color: #fafafa;
+    }
+
+    .topbar-wordmark-img {
+      height: 48px;
+      width: auto;
+      max-width: 340px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .clock-pill {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: #f4f4f5;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 240px;
+      height: 38px;
+      padding: 0 14px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: #fafafa;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      background-color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.06);
+      width: 270px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .canvas-area {
+      flex: 1;
+      padding: 36px 32px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .blank-canvas {
+      min-height: 75vh;
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 0 16px;
+        gap: 12px;
+      }
+      .topbar-wordmark-img {
+        height: 36px;
+        max-width: 190px;
+      }
+      .canvas-area {
+        padding: 24px 16px;
+      }
+      .clock-pill {
+        display: none;
+      }
+      .search-input,
+      .search-input:focus {
+        width: 140px;
+      }
+      .app-shell.sidebar-open .sidebar {
+        width: 260px;
+      }
+      .sidebar-inner {
+        width: 260px;
+      }
+      .sidebar-icon-img {
+        width: 132px;
+        height: 132px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" aria-label="Menu Utama">
+      <div class="sidebar-inner">
+        <div>
+          <div class="sidebar-icon-wrap">
+            <img
+              src="Lambang Orbit Biru Bergradasi.png"
+              alt="Lambang Orbit Biru Bergradasi"
+              class="sidebar-icon-img"
+            />
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-caption">Daftar Isi</div>
+            <nav class="nav-list">
+              <a href="dashboard.html" class="nav-item active">Dashboard</a>
+
+              <div>
+                <button type="button" class="nav-item" data-submenu="brankasSubmenu">Brankas Data</button>
+                <div class="submenu-wrap" id="brankasSubmenu">
+                  <div class="submenu-list">
+                    <a href="dokumen.html" class="submenu-item">Dokumen</a>
+                    <a href="aset.html" class="submenu-item">Aset</a>
+                    <a href="catatan.html" class="submenu-item">Catatan</a>
+                    <a href="tabungan.html" class="submenu-item">Tabungan</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="agenda-kegiatan.html" class="nav-item">Agenda Kegiatan</a>
+
+              <div>
+                <button type="button" class="nav-item" data-submenu="keuanganSubmenu">Keuangan &amp; Kas</button>
+                <div class="submenu-wrap" id="keuanganSubmenu">
+                  <div class="submenu-list">
+                    <a href="pemasukan.html" class="submenu-item">Pemasukan</a>
+                    <a href="pengeluaran.html" class="submenu-item">Pengeluaran</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="laporan-pajak.html" class="nav-item">Laporan Pajak</a>
+
+              <div class="nav-divider"></div>
+
+              <a href="pengaturan.html" class="nav-item">Pengaturan</a>
+              <button type="button" class="nav-item nav-exit" id="btnKeluar">Keluar</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <span>FILDYBANK</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="btnToggleMenu" aria-label="Buka atau Tutup Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <img
+            src="Logo FILDYBANK Futuristik Metalik.png"
+            alt="Logo FILDYBANK Futuristik Metalik"
+            class="topbar-wordmark-img"
+          />
+        </div>
+
+        <div class="topbar-right">
+          <div class="clock-pill" id="clockDisplay">--:--:-- WIB</div>
+
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-input" id="searchInput" placeholder="Cari di FILDYBANK..." />
+          </div>
+        </div>
+      </header>
+
+      <main class="canvas-area">
+        <div class="blank-canvas" id="dashboardDataBridge"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function guardSession() {
+      if (sessionStorage.getItem("fildybank_gate_unlocked_v2") !== "1") {
+        window.location.replace("index.html");
+      }
+    }
+
+    guardSession();
+    window.addEventListener("pageshow", guardSession);
+
+    document.getElementById("btnKeluar").addEventListener("click", () => {
+      sessionStorage.removeItem("fildybank_gate_unlocked_v2");
+      window.location.replace("index.html");
+    });
+
+    const appShell = document.getElementById("appShell");
+    document.getElementById("btnToggleMenu").addEventListener("click", () => {
+      appShell.classList.toggle("sidebar-open");
+    });
+
+    const submenuTriggers = document.querySelectorAll("button[data-submenu]");
+    const submenuWraps = document.querySelectorAll(".submenu-wrap");
+    submenuTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.submenu;
+        const targetWrap = document.getElementById(targetId);
+        submenuWraps.forEach((wrap) => {
+          if (wrap.id !== targetId) wrap.classList.remove("open");
+        });
+        if (targetWrap) targetWrap.classList.toggle("open");
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      document.getElementById("clockDisplay").textContent = formatted + " WIB";
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* Mesin pembaca data terpusat dari seluruh halaman daftar isi */
+    const VAULT_STORAGE_KEY = "fildybank_vault_data_v1";
+
+    function createEmptyVault() {
+      return {
+        dokumen: [],
+        aset: [],
+        catatan: [],
+        tabungan: [],
+        agenda: [],
+        pemasukan: [],
+        pengeluaran: [],
+        pajak: []
+      };
+    }
+
+    function getVaultData() {
+      try {
+        const raw = localStorage.getItem(VAULT_STORAGE_KEY);
+        if (!raw) return createEmptyVault();
+        return { ...createEmptyVault(), ...JSON.parse(raw) };
+      } catch (e) {
+        return createEmptyVault();
+      }
+    }
+
+    function syncDashboardBridge() {
+      const data = getVaultData();
+      const bridge = document.getElementById("dashboardDataBridge");
+      if (!bridge) return;
+
+      const totalMasuk = (data.pemasukan || []).reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+      const totalKeluar = (data.pengeluaran || []).reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+      const totalPajak = (data.pajak || []).reduce((s, x) => s + (Number(x.nominal) || 0), 0);
+      const totalBrankas =
+        (data.dokumen || []).length +
+        (data.aset || []).length +
+        (data.catatan || []).length +
+        (data.tabungan || []).length;
+
+      bridge.dataset.saldoBersih = String(totalMasuk - totalKeluar);
+      bridge.dataset.totalPemasukan = String(totalMasuk);
+      bridge.dataset.totalPengeluaran = String(totalKeluar);
+      bridge.dataset.totalPajak = String(totalPajak);
+      bridge.dataset.totalBrankas = String(totalBrankas);
+      bridge.dataset.totalAgenda = String((data.agenda || []).length);
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === VAULT_STORAGE_KEY) {
+        syncDashboardBridge();
+      }
+    });
+
+    syncDashboardBridge();
+  </script>
+</body>
+</html>

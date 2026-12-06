@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FILDYBANK — Dokumen</title>
+  <link rel="icon" type="image/png" href="Lambang Orbit Biru Bergradasi.png" />
+  <link rel="shortcut icon" type="image/png" href="Lambang Orbit Biru Bergradasi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-sidebar: #fafafa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --bg-field: #fafafa;
+      --ink: #09090b;
+      --ink-sub: #3f3f46;
+      --ink-muted: #71717a;
+      --line: #e4e4e7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --sidebar-width: 280px;
+      --header-height: 84px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 0;
+      flex-shrink: 0;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid transparent;
+      overflow: hidden;
+      transition: width 0.32s var(--ease), border-color 0.32s var(--ease);
+    }
+
+    .app-shell.sidebar-open .sidebar {
+      width: var(--sidebar-width);
+      border-right-color: var(--line);
+    }
+
+    .sidebar-inner {
+      width: var(--sidebar-width);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 22px;
+      overflow-y: auto;
+    }
+
+    .sidebar-icon-wrap {
+      padding: 8px 0 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-icon-img {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-group {
+      margin-top: 22px;
+    }
+
+    .nav-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-left: 12px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--ink);
+      background-color: #f4f4f5;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(9, 9, 11, 0.12);
+    }
+
+    .nav-divider {
+      height: 1px;
+      background-color: var(--line);
+      margin: 8px 12px;
+    }
+
+    .nav-item.nav-exit {
+      color: var(--danger);
+    }
+
+    .nav-item.nav-exit:hover {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+
+    .submenu-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s var(--ease), margin-top 0.25s ease;
+      margin-left: 14px;
+      padding-left: 10px;
+      border-left: 1.5px solid var(--line);
+    }
+
+    .submenu-wrap.open {
+      max-height: 260px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    .submenu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .submenu-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .submenu-item:hover {
+      color: var(--ink);
+      background-color: #f4f4f5;
+    }
+
+    .submenu-item.active {
+      color: #ffffff;
+      font-weight: 700;
+      background-color: var(--ink);
+    }
+
+    .sidebar-footer {
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    /* WORKSPACE & TOPBAR */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      transition: all 0.32s var(--ease);
+    }
+
+    .topbar {
+      height: var(--header-height);
+      padding: 0 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.8px;
+      background-color: var(--ink);
+      border-radius: 2px;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--ink);
+      background-color: #fafafa;
+    }
+
+    .topbar-wordmark-img {
+      height: 46px;
+      width: auto;
+      max-width: 300px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .clock-pill {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: #f4f4f5;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 210px;
+      height: 38px;
+      padding: 0 14px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: #fafafa;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      background-color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.06);
+      width: 235px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* HALAMAN DOKUMEN */
+    .canvas-area {
+      flex: 1;
+      padding: 32px 28px 64px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .page-desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 740px;
+      line-height: 1.55;
+    }
+
+    .vault-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: var(--bg-sidebar);
+    }
+
+    .btn-primary {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      background-color: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #27272a;
+      box-shadow: 0 8px 20px rgba(9, 9, 11, 0.14);
+    }
+
+    /* 4 KARTU RINGKASAN */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .stat-card.dark-card {
+      background-color: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .stat-card.dark-card .stat-label {
+      color: #a1a1aa;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .stat-card.dark-card .stat-sub {
+      color: #d4d4d8;
+    }
+
+    /* AREA KERJA 2 KOLOM SEJAJAR HINGGA BAWAH */
+    .doc-workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .panel-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field-label {
+      min-height: 34px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .field-group.single-line .field-label {
+      min-height: 0;
+      display: block;
+    }
+
+    .field-control,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #d4d4d8;
+      background-color: var(--bg-field);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .field-control,
+    .field-select {
+      height: 42px;
+      padding: 0 13px;
+    }
+
+    .field-textarea {
+      min-height: 84px;
+      padding: 11px 13px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-control:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      background-color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.06);
+    }
+
+    /* DROPZONE UNGGAH FILE */
+    .dropzone {
+      border: 1.5px dashed #a1a1aa;
+      border-radius: 12px;
+      background-color: var(--bg-sidebar);
+      padding: 18px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: block;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--ink);
+      background-color: #f4f4f5;
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dropzone-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* PRATINJAU LANGSUNG SAAT UPLOAD */
+    .file-preview-box {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: #ffffff;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-preview-box.show {
+      display: flex;
+    }
+
+    .file-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .file-name-strong {
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .file-type-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .live-media-frame {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--bg-sidebar);
+      padding: 10px;
+      display: none;
+    }
+
+    .live-media-frame.show {
+      display: block;
+    }
+
+    .live-media-frame img,
+    .live-media-frame video,
+    .live-media-frame iframe {
+      width: 100%;
+      max-height: 210px;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    .live-media-frame iframe {
+      height: 200px;
+    }
+
+    .live-text-box {
+      max-height: 150px;
+      overflow: auto;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .preview-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .form-actions .btn-primary {
+      flex: 1;
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .feedback-banner.success {
+      display: block;
+      background-color: #f4f4f5;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .feedback-banner.error {
+      display: block;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* TOOLBAR FILTER & SORTING */
+    .filter-bar {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background-color: #ffffff;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: #ffffff;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background-color: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-field);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* DAFTAR KARTU DOKUMEN & PAGINASI KOTAK ANGKA */
+    .list-panel-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .doc-list-wrap {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .doc-item-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.18s ease;
+    }
+
+    .doc-item-card:hover {
+      border-color: var(--ink);
+      box-shadow: 0 6px 18px rgba(9, 9, 11, 0.05);
+    }
+
+    .doc-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .doc-kind-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .doc-status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--ink-sub);
+    }
+
+    .doc-cat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .doc-item-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .doc-item-note {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      line-height: 1.5;
+    }
+
+    .doc-item-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--ink);
+      background-color: var(--bg-sidebar);
+    }
+
+    .btn-sm.danger:hover {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .empty-box {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background-color: var(--bg-sidebar);
+      margin: auto 0;
+    }
+
+    /* PAGINASI KOTAK ANGKA: HANYA MUNCUL JIKA > 1 HALAMAN */
+    .pagination-bar {
+      display: none;
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--line);
+      background-color: var(--bg-sidebar);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-bar.visible {
+      display: flex;
+    }
+
+    .pagination-info {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-boxes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .page-box-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d8;
+      background-color: #ffffff;
+      color: var(--ink);
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .page-box-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      background-color: var(--bg-subtle);
+    }
+
+    .page-box-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .page-box-btn.active {
+      background-color: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 4px 10px rgba(9, 9, 11, 0.14);
+    }
+
+    /* DRAWER DETAIL & LIHAT DOKUMEN */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 500px;
+      height: 100%;
+      background-color: #ffffff;
+      border-left: 1px solid var(--ink);
+      padding: 28px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .drawer-rows {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-row {
+      border-bottom: 1px solid var(--bg-subtle);
+      padding-bottom: 10px;
+    }
+
+    .drawer-key {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .drawer-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .drawer-preview-media {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      background-color: var(--bg-sidebar);
+    }
+
+    .drawer-preview-media img,
+    .drawer-preview-media video,
+    .drawer-preview-media iframe {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    .drawer-preview-media iframe {
+      height: 240px;
+    }
+
+    @media (max-width: 1180px) {
+      .doc-workspace {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 0 16px;
+        gap: 10px;
+      }
+      .topbar-wordmark-img {
+        height: 34px;
+        max-width: 165px;
+      }
+      .canvas-area {
+        padding: 22px 16px 48px;
+      }
+      .page-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .summary-strip,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .field-label {
+        min-height: 0;
+        display: block;
+      }
+      .doc-item-card {
+        flex-direction: column;
+      }
+      .clock-pill {
+        display: none;
+      }
+      .search-input,
+      .search-input:focus {
+        width: 130px;
+      }
+      .app-shell.sidebar-open .sidebar {
+        width: 255px;
+      }
+      .sidebar-inner {
+        width: 255px;
+      }
+      .sidebar-icon-img {
+        width: 128px;
+        height: 128px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" aria-label="Menu Utama">
+      <div class="sidebar-inner">
+        <div>
+          <div class="sidebar-icon-wrap">
+            <img
+              src="Lambang Orbit Biru Bergradasi.png"
+              alt="Lambang Orbit Biru Bergradasi"
+              class="sidebar-icon-img"
+            />
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-caption">Daftar Isi</div>
+            <nav class="nav-list">
+              <a href="dashboard.html" class="nav-item">Dashboard</a>
+
+              <div>
+                <button type="button" class="nav-item active" data-submenu="brankasSubmenu">Brankas Data</button>
+                <div class="submenu-wrap open" id="brankasSubmenu">
+                  <div class="submenu-list">
+                    <a href="dokumen.html" class="submenu-item active">Dokumen</a>
+                    <a href="aset.html" class="submenu-item">Aset</a>
+                    <a href="catatan.html" class="submenu-item">Catatan</a>
+                    <a href="tabungan.html" class="submenu-item">Tabungan</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="agenda-kegiatan.html" class="nav-item">Agenda Kegiatan</a>
+
+              <div>
+                <button type="button" class="nav-item" data-submenu="keuanganSubmenu">Keuangan &amp; Kas</button>
+                <div class="submenu-wrap" id="keuanganSubmenu">
+                  <div class="submenu-list">
+                    <a href="pemasukan.html" class="submenu-item">Pemasukan</a>
+                    <a href="pengeluaran.html" class="submenu-item">Pengeluaran</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="laporan-pajak.html" class="nav-item">Laporan Pajak</a>
+
+              <div class="nav-divider"></div>
+
+              <a href="pengaturan.html" class="nav-item">Pengaturan</a>
+              <button type="button" class="nav-item nav-exit" id="btnKeluar">Keluar</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <span>FILDYBANK</span>
+          <span>Brankas • Dokumen</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="btnToggleMenu" aria-label="Buka atau Tutup Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <img
+            src="Logo FILDYBANK Futuristik Metalik.png"
+            alt="Logo FILDYBANK Futuristik Metalik"
+            class="topbar-wordmark-img"
+          />
+        </div>
+
+        <div class="topbar-right">
+          <div class="clock-pill" id="clockDisplay">--:--:-- WIB</div>
+
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-input" id="searchDocInput" placeholder="Cari dokumen..." />
+          </div>
+        </div>
+      </header>
+
+      <main class="canvas-area">
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb">Brankas Data / Dokumen</div>
+            <h1 class="page-title">Arsip &amp; Registrasi Dokumen</h1>
+            <p class="page-desc">Kelola berkas Word, Excel, PDF, gambar, maupun video. Setiap data tersimpan otomatis ke brankas dan terhubung ke Dashboard.</p>
+            <div class="vault-status-pill" id="vaultLinkBadge">Brankas Lokal Aktif (brankas-dokumen.json)</div>
+          </div>
+
+          <div class="head-actions">
+            <button type="button" class="btn-secondary" id="btnLinkVaultFile">Hubungkan File Brankas</button>
+            <button type="button" class="btn-secondary" id="btnImportVaultFile">Muat File JSON</button>
+            <button type="button" class="btn-secondary" id="btnExportVaultFile">Unduh brankas-dokumen.json</button>
+            <button type="button" class="btn-secondary" id="btnClearAllDocs">Kosongkan Semua</button>
+            <a href="dashboard.html" class="btn-secondary">Lihat di Dashboard</a>
+            <input type="file" id="importVaultInput" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <!-- 4 KARTU RINGKASAN -->
+        <section class="summary-strip" aria-label="Ringkasan Dokumen">
+          <div class="stat-card dark-card">
+            <span class="stat-label">Total Dokumen</span>
+            <span class="stat-num" id="statTotalDoc">0</span>
+            <span class="stat-sub">Terhubung ke Dashboard</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Word, Excel &amp; PDF</span>
+            <span class="stat-num" id="statOfficeDoc">0</span>
+            <span class="stat-sub">Dokumen teks, spreadsheet &amp; arsip</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">File Gambar</span>
+            <span class="stat-num" id="statImageDoc">0</span>
+            <span class="stat-sub">PNG, JPG, JPEG, WEBP</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">File Video</span>
+            <span class="stat-num" id="statVideoDoc">0</span>
+            <span class="stat-sub">MP4, MOV, WEBM</span>
+          </div>
+        </section>
+
+        <!-- AREA KERJA 2 KOLOM SEJAJAR -->
+        <section class="doc-workspace">
+          <!-- KOLOM KIRI: FORM INPUT & PRATINJAU SEBELUM SIMPAN -->
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">Input Dokumen Baru</span>
+            </div>
+            <div class="panel-body">
+              <div class="feedback-banner" id="feedbackBanner"></div>
+
+              <form class="form-grid" id="docForm">
+                <div class="field-group single-line">
+                  <label for="docTitle" class="field-label">Judul / Nama Dokumen *</label>
+                  <input type="text" id="docTitle" class="field-control" placeholder="Masukkan atau pilih berkas dokumen" required />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="docNumber" class="field-label">Nomor Arsip / Kode</label>
+                    <input type="text" id="docNumber" class="field-control" placeholder="Dibuat acak saat dokumen masuk" />
+                  </div>
+                  <div class="field-group">
+                    <label for="docDate" class="field-label">Tanggal Dokumen *</label>
+                    <input type="date" id="docDate" class="field-control" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="docCategory" class="field-label">Kategori</label>
+                    <select id="docCategory" class="field-select">
+                      <option value="Legalitas & Perizinan">Legalitas &amp; Perizinan</option>
+                      <option value="Keuangan & Kas">Keuangan &amp; Kas</option>
+                      <option value="Kontrak & Perjanjian">Kontrak &amp; Perjanjian</option>
+                      <option value="Identitas & Pribadi">Identitas &amp; Pribadi</option>
+                      <option value="Media & Dokumentasi">Media &amp; Dokumentasi</option>
+                      <option value="Arsip Umum">Arsip Umum</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="docStatus" class="field-label">Status</label>
+                    <select id="docStatus" class="field-select">
+                      <option value="Penting / Rahasia">Penting / Rahasia</option>
+                      <option value="Aktif">Aktif</option>
+                      <option value="Arsip">Arsip</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group single-line">
+                  <label class="field-label">Berkas (Word, Excel, PDF, Gambar, atau Video)</label>
+                  <label class="dropzone" id="dropzone" for="docFileInput">
+                    <input
+                      type="file"
+                      id="docFileInput"
+                      accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.rtf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.mkv,image/*,video/*"
+                    />
+                    <div class="dropzone-title">Klik untuk memilih berkas atau seret ke sini</div>
+                    <div class="dropzone-sub">Pratinjau gambar, video, PDF, dan dokumen tampil langsung sebelum disimpan</div>
+                  </label>
+
+                  <!-- KOTAK PRATINJAU BERKAS SEBELUM DISIMPAN -->
+                  <div class="file-preview-box" id="filePreviewBox">
+                    <div class="file-meta-line">
+                      <span class="file-name-strong" id="previewFileName">-</span>
+                      <span class="file-type-chip" id="previewFileKind">BERKAS</span>
+                    </div>
+                    <div class="file-meta-line" style="color: var(--ink-muted);">
+                      <span id="previewFileMime">-</span>
+                      <span id="previewFileSize">-</span>
+                    </div>
+
+                    <div class="live-media-frame" id="liveMediaFrame"></div>
+
+                    <div class="preview-actions-row">
+                      <button type="button" class="btn-sm" id="btnOpenDraftExternal" style="display:none;">Buka di Tab Baru</button>
+                      <button type="button" class="btn-sm danger" id="btnClearFile">Batalkan Berkas</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group single-line">
+                  <label for="docTags" class="field-label">Label / Tag Singkat</label>
+                  <input type="text" id="docTags" class="field-control" placeholder="Pisahkan dengan koma" />
+                </div>
+
+                <div class="field-group single-line">
+                  <label for="docNote" class="field-label">Keterangan / Ringkasan Isi</label>
+                  <textarea id="docNote" class="field-textarea" placeholder="Tulis catatan atau ringkasan isi dokumen..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Simpan ke Brankas</button>
+                  <button type="button" class="btn-secondary" id="btnResetForm">Bersihkan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: DAFTAR DOKUMEN TERSIMPAN & PAGINASI ANGKA -->
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">Daftar Arsip Dokumen</span>
+              <span class="panel-meta" id="docListCounter">0 dokumen ditampilkan</span>
+            </div>
+
+            <div class="filter-bar">
+              <div class="chip-group" id="typeFilterGroup">
+                <button type="button" class="filter-chip active" data-filter="all">Semua</button>
+                <button type="button" class="filter-chip" data-filter="office">Word / Excel / PDF</button>
+                <button type="button" class="filter-chip" data-filter="image">Gambar</button>
+                <button type="button" class="filter-chip" data-filter="video">Video</button>
+              </div>
+
+              <div class="sort-controls">
+                <select id="statusFilterSelect" class="sort-select" aria-label="Filter Status">
+                  <option value="all">Semua Status</option>
+                  <option value="Penting / Rahasia">Penting / Rahasia</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Arsip">Arsip</option>
+                </select>
+
+                <select id="sortSelect" class="sort-select" aria-label="Urutkan Dokumen">
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                  <option value="title-asc">Judul (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="list-panel-content">
+              <div class="doc-list-wrap" id="docListContainer"></div>
+
+              <div class="pagination-bar" id="paginationBar">
+                <span class="pagination-info" id="paginationInfo"></span>
+                <div class="page-boxes" id="pageBoxes" aria-label="Navigasi Halaman Dokumen"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- DRAWER LIHAT & DETAIL DOKUMEN -->
+  <div class="drawer-backdrop" id="detailDrawer" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerDocTitle">
+      <div>
+        <div class="drawer-head">
+          <h2 class="drawer-title" id="drawerDocTitle">Lihat Dokumen</h2>
+          <button type="button" class="btn-sm" id="btnCloseDrawer">Tutup</button>
+        </div>
+
+        <div class="drawer-rows" id="drawerRows"></div>
+        <div class="drawer-preview-media" id="drawerMediaBox" style="display:none;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:14px; border-top:1px solid var(--line);">
+        <button type="button" class="btn-sm" id="drawerOpenTabBtn" style="display:none;">Buka Berkas di Tab Baru</button>
+        <button type="button" class="btn-sm danger" id="drawerDeleteBtn">Hapus Dokumen</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="fildybank-brankas-store.js"></script>
+  <script>
+    function guardSession() {
+      if (sessionStorage.getItem("fildybank_gate_unlocked_v2") !== "1") {
+        window.location.replace("index.html");
+      }
+    }
+
+    guardSession();
+    window.addEventListener("pageshow", guardSession);
+
+    document.getElementById("btnKeluar").addEventListener("click", () => {
+      sessionStorage.removeItem("fildybank_gate_unlocked_v2");
+      window.location.replace("index.html");
+    });
+
+    const appShell = document.getElementById("appShell");
+    document.getElementById("btnToggleMenu").addEventListener("click", () => {
+      appShell.classList.toggle("sidebar-open");
+    });
+
+    const submenuTriggers = document.querySelectorAll("button[data-submenu]");
+    const submenuWraps = document.querySelectorAll(".submenu-wrap");
+    submenuTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.submenu;
+        const targetWrap = document.getElementById(targetId);
+        submenuWraps.forEach((wrap) => {
+          if (wrap.id !== targetId) wrap.classList.remove("open");
+        });
+        if (targetWrap) targetWrap.classList.toggle("open");
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      document.getElementById("clockDisplay").textContent = formatted + " WIB";
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const DOCS_PER_PAGE = 4;
+    const VISIBLE_PAGE_WINDOW = 4;
+    const activeMediaStore = new Map();
+
+    let currentFileMeta = null;
+    let activeTypeFilter = "all";
+    let activeStatusFilter = "all";
+    let activeSort = "newest";
+    let currentPage = 1;
+    let drawerTargetId = null;
+
+    function refreshVaultBadge() {
+      const badge = document.getElementById("vaultLinkBadge");
+      if (FildyVault.isFileLinked()) {
+        badge.textContent = `Tersinkron ke File: ${FildyVault.getLinkedFileName()}`;
+      } else {
+        badge.textContent = `Brankas Tersimpan Otomatis (${FildyVault.VAULT_JSON_FILE})`;
+      }
+    }
+
+    document.getElementById("btnLinkVaultFile").addEventListener("click", async () => {
+      const res = await FildyVault.linkLocalVaultFile();
+      refreshVaultBadge();
+      if (res.ok) {
+        showFeedback("success", `File "${res.fileName}" terhubung. Setiap simpan/hapus otomatis menulis ke file tersebut.`);
+      } else if (res.reason === "unsupported") {
+        showFeedback("success", "Browser tidak mendukung penulisan file langsung; gunakan tombol Unduh brankas-dokumen.json kapan saja.");
+      }
+    });
+
+    document.getElementById("btnExportVaultFile").addEventListener("click", () => {
+      FildyVault.downloadVaultSnapshot(FildyVault.readVault());
+      showFeedback("success", `File "${FildyVault.VAULT_JSON_FILE}" berhasil diunduh.`);
+    });
+
+    const importVaultInput = document.getElementById("importVaultInput");
+    document.getElementById("btnImportVaultFile").addEventListener("click", () => {
+      importVaultInput.click();
+    });
+
+    importVaultInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const result = await FildyVault.importVaultFromFile(file);
+      importVaultInput.value = "";
+      if (result.ok) {
+        currentPage = 1;
+        refreshVaultBadge();
+        showFeedback("success", `Data brankas dari "${file.name}" berhasil dimuat.`);
+        renderAll();
+      } else {
+        showFeedback("error", result.message);
+      }
+    });
+
+    function generateRandomArchiveCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let randomPart = "";
+      for (let i = 0; i < 6; i++) {
+        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `DOK-${y}${m}${d}-${randomPart}`;
+    }
+
+    function extractTitleFromFileName(fileName) {
+      if (!fileName) return "";
+      const lastDot = fileName.lastIndexOf(".");
+      const baseName = lastDot > 0 ? fileName.slice(0, lastDot) : fileName;
+      return baseName
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function detectFileKind(file) {
+      if (!file) return { kind: "none", label: "TANPA BERKAS" };
+      const mime = (file.type || "").toLowerCase();
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+      if (mime.startsWith("image/") || ["png", "jpg", "jpeg", "webp", "gif", "bmp"].includes(ext)) {
+        return { kind: "image", label: ext ? ext.toUpperCase() : "GAMBAR" };
+      }
+      if (mime.startsWith("video/") || ["mp4", "mov", "webm", "mkv", "avi"].includes(ext)) {
+        return { kind: "video", label: ext ? ext.toUpperCase() : "VIDEO" };
+      }
+      if (mime === "application/pdf" || ext === "pdf") {
+        return { kind: "pdf", label: "PDF" };
+      }
+      if (["txt", "csv", "md", "log", "json"].includes(ext) || mime.startsWith("text/")) {
+        return { kind: "text", label: ext ? ext.toUpperCase() : "TEKS" };
+      }
+      return { kind: "office", label: ext ? ext.toUpperCase() : "DOKUMEN" };
+    }
+
+    function formatFileSize(bytes) {
+      const size = Number(bytes) || 0;
+      if (size === 0) return "0 KB";
+      if (size < 1024) return `${size} B`;
+      if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+      return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function showFeedback(type, message) {
+      const banner = document.getElementById("feedbackBanner");
+      banner.className = `feedback-banner ${type}`;
+      banner.textContent = message;
+      setTimeout(() => {
+        banner.className = "feedback-banner";
+        banner.textContent = "";
+      }, 3600);
+    }
+
+    const docTitleInput = document.getElementById("docTitle");
+    const docNumberInput = document.getElementById("docNumber");
+    const docDateInput = document.getElementById("docDate");
+    const docFileInput = document.getElementById("docFileInput");
+    const dropzone = document.getElementById("dropzone");
+    const filePreviewBox = document.getElementById("filePreviewBox");
+    const previewFileName = document.getElementById("previewFileName");
+    const previewFileKind = document.getElementById("previewFileKind");
+    const previewFileMime = document.getElementById("previewFileMime");
+    const previewFileSize = document.getElementById("previewFileSize");
+    const liveMediaFrame = document.getElementById("liveMediaFrame");
+    const btnOpenDraftExternal = document.getElementById("btnOpenDraftExternal");
+
+    function clearDraftPreview() {
+      if (currentFileMeta && currentFileMeta.tempPreviewUrl) {
+        URL.revokeObjectURL(currentFileMeta.tempPreviewUrl);
+      }
+      currentFileMeta = null;
+      docFileInput.value = "";
+      filePreviewBox.classList.remove("show");
+      liveMediaFrame.classList.remove("show");
+      liveMediaFrame.innerHTML = "";
+      btnOpenDraftExternal.style.display = "none";
+      btnOpenDraftExternal.onclick = null;
+    }
+
+    async function handleSelectedFile(file) {
+      if (currentFileMeta && currentFileMeta.tempPreviewUrl) {
+        URL.revokeObjectURL(currentFileMeta.tempPreviewUrl);
+      }
+      currentFileMeta = null;
+      liveMediaFrame.classList.remove("show");
+      liveMediaFrame.innerHTML = "";
+      btnOpenDraftExternal.style.display = "none";
+
+      if (!file) {
+        filePreviewBox.classList.remove("show");
+        return;
+      }
+
+      const autoTitle = extractTitleFromFileName(file.name);
+      if (autoTitle) {
+        docTitleInput.value = autoTitle;
+      }
+      docNumberInput.value = generateRandomArchiveCode();
+
+      const detected = detectFileKind(file);
+      const tempPreviewUrl = URL.createObjectURL(file);
+      let textSnippet = "";
+
+      if (detected.kind === "text" && file.size <= 512000) {
+        try {
+          const rawText = await file.text();
+          textSnippet = rawText.slice(0, 1200);
+        } catch (err) {
+          textSnippet = "";
+        }
+      }
+
+      currentFileMeta = {
+        fileName: file.name,
+        fileKind: detected.kind,
+        fileFormat: detected.label,
+        mimeType: file.type || "application/octet-stream",
+        fileSize: file.size || 0,
+        fileSizeLabel: formatFileSize(file.size || 0),
+        tempPreviewUrl,
+        textSnippet
+      };
+
+      filePreviewBox.classList.add("show");
+      previewFileName.textContent = currentFileMeta.fileName;
+      previewFileKind.textContent = currentFileMeta.fileFormat;
+      previewFileMime.textContent = currentFileMeta.mimeType;
+      previewFileSize.textContent = currentFileMeta.fileSizeLabel;
+
+      if (detected.kind === "image") {
+        liveMediaFrame.classList.add("show");
+        liveMediaFrame.innerHTML = `<img src="${tempPreviewUrl}" alt="${escapeHtml(file.name)}" />`;
+      } else if (detected.kind === "video") {
+        liveMediaFrame.classList.add("show");
+        liveMediaFrame.innerHTML = `<video src="${tempPreviewUrl}" controls></video>`;
+      } else if (detected.kind === "pdf") {
+        liveMediaFrame.classList.add("show");
+        liveMediaFrame.innerHTML = `<iframe src="${tempPreviewUrl}" title="Pratinjau PDF"></iframe>`;
+      } else if (detected.kind === "text" && textSnippet) {
+        liveMediaFrame.classList.add("show");
+        liveMediaFrame.innerHTML = `<div class="live-text-box">${escapeHtml(textSnippet)}</div>`;
+      } else {
+        liveMediaFrame.classList.add("show");
+        liveMediaFrame.innerHTML = `<div style="font-size:12px; color:var(--ink-muted);">Berkas <strong>${escapeHtml(file.name)}</strong> (${escapeHtml(currentFileMeta.fileFormat)}) siap disimpan dengan kode acak.</div>`;
+      }
+
+      if (["image", "video", "pdf", "text"].includes(detected.kind)) {
+        btnOpenDraftExternal.style.display = "inline-flex";
+        btnOpenDraftExternal.onclick = () => {
+          window.open(tempPreviewUrl, "_blank", "noopener");
+        };
+      }
+    }
+
+    docFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleSelectedFile(file || null);
+    });
+
+    document.getElementById("btnClearFile").addEventListener("click", clearDraftPreview);
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("dragover");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) {
+        docFileInput.files = e.dataTransfer.files;
+        handleSelectedFile(file);
+      }
+    });
+
+    docDateInput.valueAsDate = new Date();
+    docNumberInput.value = "";
+
+    function resetDocForm() {
+      document.getElementById("docForm").reset();
+      docDateInput.valueAsDate = new Date();
+      docNumberInput.value = "";
+      clearDraftPreview();
+    }
+
+    document.getElementById("btnResetForm").addEventListener("click", resetDocForm);
+
+    document.getElementById("btnClearAllDocs").addEventListener("click", () => {
+      const vault = FildyVault.readVault();
+      vault.dokumen = [];
+      FildyVault.writeVault(vault);
+      activeMediaStore.forEach((media) => {
+        if (media && media.url) URL.revokeObjectURL(media.url);
+      });
+      activeMediaStore.clear();
+      if (drawerTargetId) closeDrawer();
+      currentPage = 1;
+      resetDocForm();
+      showFeedback("success", "Seluruh data dokumen di brankas berhasil dikosongkan.");
+      renderAll();
+    });
+
+    document.getElementById("docForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const judul = docTitleInput.value.trim();
+      const nomor = docNumberInput.value.trim() || generateRandomArchiveCode();
+      const tanggal = docDateInput.value;
+      const kategori = document.getElementById("docCategory").value;
+      const status = document.getElementById("docStatus").value;
+      const tagsRaw = document.getElementById("docTags").value.trim();
+      const catatan = document.getElementById("docNote").value.trim();
+
+      if (!judul || !tanggal) {
+        showFeedback("error", "Judul dokumen dan tanggal wajib diisi.");
+        return;
+      }
+
+      const id = "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const tags = tagsRaw
+        ? tagsRaw.split(",").map((t) => t.trim()).filter(Boolean)
+        : [];
+
+      const fileInfo = currentFileMeta || {
+        fileName: "Tanpa lampiran berkas",
+        fileKind: "none",
+        fileFormat: "CATATAN ARSIP",
+        mimeType: "-",
+        fileSize: 0,
+        fileSizeLabel: "-",
+        tempPreviewUrl: "",
+        textSnippet: ""
+      };
+
+      if (fileInfo.tempPreviewUrl) {
+        activeMediaStore.set(id, {
+          url: fileInfo.tempPreviewUrl,
+          kind: fileInfo.fileKind,
+          textSnippet: fileInfo.textSnippet || ""
+        });
+      }
+
+      const newRecord = {
+        id,
+        judul,
+        nomor,
+        tanggal,
+        kategori,
+        status,
+        tags,
+        catatan,
+        fileName: fileInfo.fileName,
+        fileKind: fileInfo.fileKind,
+        fileFormat: fileInfo.fileFormat,
+        mimeType: fileInfo.mimeType,
+        fileSize: fileInfo.fileSize,
+        fileSizeLabel: fileInfo.fileSizeLabel,
+        createdAt: Date.now()
+      };
+
+      const vault = FildyVault.readVault();
+      vault.dokumen = [newRecord, ...(vault.dokumen || [])];
+      FildyVault.writeVault(vault);
+
+      currentFileMeta = null;
+      document.getElementById("docForm").reset();
+      docDateInput.valueAsDate = new Date();
+      docNumberInput.value = "";
+      filePreviewBox.classList.remove("show");
+      liveMediaFrame.classList.remove("show");
+      liveMediaFrame.innerHTML = "";
+      btnOpenDraftExternal.style.display = "none";
+      currentPage = 1;
+
+      showFeedback("success", `Dokumen "${judul}" (${nomor}) tersimpan otomatis ke brankas & terhubung ke Dashboard.`);
+      renderAll();
+    });
+
+    function deleteDocumentById(id) {
+      const vault = FildyVault.readVault();
+      vault.dokumen = (vault.dokumen || []).filter((item) => item.id !== id);
+      FildyVault.writeVault(vault);
+
+      const media = activeMediaStore.get(id);
+      if (media && media.url) {
+        URL.revokeObjectURL(media.url);
+        activeMediaStore.delete(id);
+      }
+
+      if (drawerTargetId === id) {
+        closeDrawer();
+      }
+
+      renderAll();
+    }
+
+    function isOfficeLike(kind) {
+      return kind === "office" || kind === "pdf" || kind === "text" || kind === "none";
+    }
+
+    function renderSummaryStats(docs) {
+      const total = docs.length;
+      const officeCount = docs.filter((d) => isOfficeLike(d.fileKind)).length;
+      const imageCount = docs.filter((d) => d.fileKind === "image").length;
+      const videoCount = docs.filter((d) => d.fileKind === "video").length;
+
+      document.getElementById("statTotalDoc").textContent = String(total);
+      document.getElementById("statOfficeDoc").textContent = String(officeCount);
+      document.getElementById("statImageDoc").textContent = String(imageCount);
+      document.getElementById("statVideoDoc").textContent = String(videoCount);
+    }
+
+    function getFilteredSortedDocs(docs) {
+      const q = (document.getElementById("searchDocInput").value || "").trim().toLowerCase();
+
+      const filtered = docs.filter((d) => {
+        if (activeTypeFilter === "office" && !isOfficeLike(d.fileKind)) {
+          return false;
+        }
+        if (activeTypeFilter === "image" && d.fileKind !== "image") {
+          return false;
+        }
+        if (activeTypeFilter === "video" && d.fileKind !== "video") {
+          return false;
+        }
+        if (activeStatusFilter !== "all" && d.status !== activeStatusFilter) {
+          return false;
+        }
+        if (q) {
+          const hay = `${d.judul} ${d.nomor} ${d.kategori} ${d.status} ${d.fileName} ${d.catatan} ${(d.tags || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return filtered.sort((a, b) => {
+        if (activeSort === "oldest") return (a.createdAt || 0) - (b.createdAt || 0);
+        if (activeSort === "title-asc") return String(a.judul || "").localeCompare(String(b.judul || ""), "id");
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+    }
+
+    function goToPage(pageNum) {
+      currentPage = pageNum;
+      renderAll();
+    }
+
+    function getSlidingWindow(page, totalPages, windowSize) {
+      if (totalPages <= windowSize) {
+        const arr = [];
+        for (let i = 1; i <= totalPages; i++) arr.push(i);
+        return arr;
+      }
+      let start = page - Math.floor((windowSize - 1) / 2);
+      if (start < 1) start = 1;
+      if (start + windowSize - 1 > totalPages) {
+        start = totalPages - windowSize + 1;
+      }
+      const arr = [];
+      for (let i = 0; i < windowSize; i++) {
+        arr.push(start + i);
+      }
+      return arr;
+    }
+
+    function renderPagination(totalItems) {
+      const paginationBar = document.getElementById("paginationBar");
+      const totalPages = Math.ceil(totalItems / DOCS_PER_PAGE);
+
+      if (totalPages <= 1) {
+        paginationBar.classList.remove("visible");
+        document.getElementById("pageBoxes").innerHTML = "";
+        document.getElementById("paginationInfo").textContent = "";
+        return;
+      }
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      paginationBar.classList.add("visible");
+
+      const startIdx = (currentPage - 1) * DOCS_PER_PAGE + 1;
+      const endIdx = Math.min(totalItems, currentPage * DOCS_PER_PAGE);
+
+      document.getElementById("paginationInfo").textContent =
+        `Menampilkan ${startIdx}–${endIdx} dari ${totalItems} • Halaman ${currentPage} dari ${totalPages}`;
+
+      const windowNumbers = getSlidingWindow(currentPage, totalPages, VISIBLE_PAGE_WINDOW);
+      const pageBoxes = document.getElementById("pageBoxes");
+
+      let html = "";
+      html += `<button type="button" class="page-box-btn" onclick="goToPage(1)" ${currentPage === 1 ? "disabled" : ""} aria-label="Halaman Awal">&laquo;</button>`;
+      html += `<button type="button" class="page-box-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""} aria-label="Halaman Sebelumnya">&lsaquo;</button>`;
+
+      windowNumbers.forEach((p) => {
+        html += `
+          <button
+            type="button"
+            class="page-box-btn ${p === currentPage ? "active" : ""}"
+            onclick="goToPage(${p})"
+            aria-label="Halaman ${p}"
+          >${p}</button>
+        `;
+      });
+
+      html += `<button type="button" class="page-box-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""} aria-label="Halaman Berikutnya">&rsaquo;</button>`;
+      html += `<button type="button" class="page-box-btn" onclick="goToPage(${totalPages})" ${currentPage === totalPages ? "disabled" : ""} aria-label="Halaman Terakhir">&raquo;</button>`;
+
+      pageBoxes.innerHTML = html;
+    }
+
+    function renderDocList(docs) {
+      const container = document.getElementById("docListContainer");
+      const counter = document.getElementById("docListCounter");
+      const list = getFilteredSortedDocs(docs);
+
+      counter.textContent = `${list.length} dari ${docs.length} dokumen`;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / DOCS_PER_PAGE));
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const start = (currentPage - 1) * DOCS_PER_PAGE;
+      const pageItems = list.slice(start, start + DOCS_PER_PAGE);
+
+      if (pageItems.length === 0) {
+        container.innerHTML = `<div class="empty-box">Belum ada dokumen yang tersimpan. Silakan pilih atau input dokumen di panel kiri.</div>`;
+      } else {
+        container.innerHTML = pageItems.map((d) => {
+          const tagText = (d.tags && d.tags.length) ? `Tag: ${d.tags.join(", ")}` : "";
+          return `
+            <article class="doc-item-card">
+              <div class="doc-item-main">
+                <div class="doc-item-top">
+                  <span class="doc-kind-badge">${escapeHtml(d.fileFormat || "ARSIP")}</span>
+                  <span class="doc-status-badge">${escapeHtml(d.status || "Aktif")}</span>
+                  <span class="doc-cat-label">${escapeHtml(d.kategori || "Arsip Umum")}</span>
+                </div>
+                <h3 class="doc-item-title">${escapeHtml(d.judul)}</h3>
+                ${d.catatan ? `<p class="doc-item-note">${escapeHtml(d.catatan)}</p>` : ""}
+                <div class="doc-item-meta">
+                  <span>Kode: ${escapeHtml(d.nomor || "-")}</span>
+                  <span>Tanggal: ${escapeHtml(d.tanggal || "-")}</span>
+                  <span>Berkas: ${escapeHtml(d.fileName || "-")} (${escapeHtml(d.fileSizeLabel || "-")})</span>
+                  ${tagText ? `<span>${escapeHtml(tagText)}</span>` : ""}
+                </div>
+              </div>
+
+              <div class="doc-item-actions">
+                <button type="button" class="btn-sm" onclick="openDrawerById('${escapeHtml(d.id)}')">Lihat</button>
+                <button type="button" class="btn-sm danger" onclick="deleteDocumentById('${escapeHtml(d.id)}')">Hapus</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderPagination(list.length);
+    }
+
+    const detailDrawer = document.getElementById("detailDrawer");
+    const drawerRows = document.getElementById("drawerRows");
+    const drawerMediaBox = document.getElementById("drawerMediaBox");
+    const drawerOpenTabBtn = document.getElementById("drawerOpenTabBtn");
+
+    function openDrawerById(id) {
+      const vault = FildyVault.readVault();
+      const doc = (vault.dokumen || []).find((item) => item.id === id);
+      if (!doc) return;
+
+      drawerTargetId = id;
+      document.getElementById("drawerDocTitle").textContent = doc.judul;
+
+      const fields = [
+        ["Nomor Arsip / Kode", doc.nomor || "-"],
+        ["Tanggal Dokumen", doc.tanggal || "-"],
+        ["Kategori", doc.kategori || "-"],
+        ["Status", doc.status || "-"],
+        ["Nama Berkas", doc.fileName || "-"],
+        ["Format & Ukuran", `${doc.fileFormat || "-"} • ${doc.fileSizeLabel || "-"}`],
+        ["Label / Tag", (doc.tags && doc.tags.length) ? doc.tags.join(", ") : "-"],
+        ["Keterangan", doc.catatan || "-"]
+      ];
+
+      drawerRows.innerHTML = fields.map(([k, v]) => `
+        <div class="drawer-row">
+          <div class="drawer-key">${escapeHtml(k)}</div>
+          <div class="drawer-val">${escapeHtml(v)}</div>
+        </div>
+      `).join("");
+
+      const media = activeMediaStore.get(id);
+      drawerOpenTabBtn.style.display = "none";
+      drawerOpenTabBtn.onclick = null;
+
+      if (media && media.url && media.kind === "image") {
+        drawerMediaBox.style.display = "block";
+        drawerMediaBox.innerHTML = `<img src="${media.url}" alt="${escapeHtml(doc.fileName)}" />`;
+        drawerOpenTabBtn.style.display = "inline-flex";
+        drawerOpenTabBtn.onclick = () => window.open(media.url, "_blank", "noopener");
+      } else if (media && media.url && media.kind === "video") {
+        drawerMediaBox.style.display = "block";
+        drawerMediaBox.innerHTML = `<video src="${media.url}" controls></video>`;
+        drawerOpenTabBtn.style.display = "inline-flex";
+        drawerOpenTabBtn.onclick = () => window.open(media.url, "_blank", "noopener");
+      } else if (media && media.url && media.kind === "pdf") {
+        drawerMediaBox.style.display = "block";
+        drawerMediaBox.innerHTML = `<iframe src="${media.url}" title="Pratinjau Dokumen PDF"></iframe>`;
+        drawerOpenTabBtn.style.display = "inline-flex";
+        drawerOpenTabBtn.onclick = () => window.open(media.url, "_blank", "noopener");
+      } else if (media && media.textSnippet) {
+        drawerMediaBox.style.display = "block";
+        drawerMediaBox.innerHTML = `<div class="live-text-box">${escapeHtml(media.textSnippet)}</div>`;
+      } else {
+        drawerMediaBox.style.display = "block";
+        drawerMediaBox.innerHTML = `<div style="font-size:12px; color:var(--ink-muted); line-height:1.5;">Data dokumen tercatat di brankas. Jika halaman di-refresh atau dibuka dari tab baru, pilih ulang berkas jika ingin melihat pratinjau media sesi aktif.</div>`;
+      }
+
+      detailDrawer.classList.add("open");
+      detailDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      drawerTargetId = null;
+      detailDrawer.classList.remove("open");
+      detailDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    detailDrawer.addEventListener("click", (e) => {
+      if (e.target === detailDrawer) closeDrawer();
+    });
+
+    document.getElementById("drawerDeleteBtn").addEventListener("click", () => {
+      if (drawerTargetId) {
+        deleteDocumentById(drawerTargetId);
+      }
+    });
+
+    document.querySelectorAll("#typeFilterGroup .filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#typeFilterGroup .filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeTypeFilter = chip.dataset.filter;
+        currentPage = 1;
+        renderAll();
+      });
+    });
+
+    document.getElementById("statusFilterSelect").addEventListener("change", (e) => {
+      activeStatusFilter = e.target.value;
+      currentPage = 1;
+      renderAll();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      currentPage = 1;
+      renderAll();
+    });
+
+    document.getElementById("searchDocInput").addEventListener("input", () => {
+      currentPage = 1;
+      renderAll();
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const vault = FildyVault.readVault();
+      const docs = vault.dokumen || [];
+      refreshVaultBadge();
+      renderSummaryStats(docs);
+      renderDocList(docs);
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === FildyVault.VAULT_STORAGE_KEY) {
+        renderAll();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
